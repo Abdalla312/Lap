@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+       http://www.springframework.org/schema/beans
+       https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="service" class="org.example.Serv.StudentService" name="service" primary="true">
+        <constructor-arg ref="repository"/>
+    </bean>
+    <bean id="service1" class="org.example.Serv.StudentService" name="service2">
+        <constructor-arg ref="repository"/>
+    </bean>
+    <bean id="repository" class="org.example.Repo.StudentRepository" name="repository"/>
+    <bean id="repository2" class="org.example.Repo.StudentRepository" name="repository2" />
+
+    <bean id="controller" class="org.example.controller.StudentController" name="controller" primary="true"
+          init-method="init" destroy-method="destroy">
+        <constructor-arg ref="service"/>
+    </bean>
+
+</beans>
